@@ -1,0 +1,439 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Full Body */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: black;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: rgb(4, 15, 97);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    height: 55px;
+    z-index: 1000;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.096);
+}
+
+
+/* Menu Button */
+#menuToggle {
+    background-color: white;
+    color: black;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+#menuToggle:hover {
+    background: rgb(248, 220, 95);
+    transform: translateY(-2px);
+    box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.4);
+}
+
+#menuToggle:active {
+    transform: translateY(2px);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Login Button */
+.header-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.header .login-btn {
+    text-decoration: none;
+    color: white;
+    font-size: 22px;
+    /* Adjust icon size */
+    padding: 10px;
+    background: #ff4081;
+    /* Button background */
+    border-radius: 50%;
+    /* Circular button */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    transition: 0.3s ease-in-out;
+}
+
+.header .login-btn:hover {
+    background: #e60073;
+    /* Hover effect */
+}
+
+.fa-user {
+    font-size: 30px;
+    color: white;
+}
+
+/* Main Wrapper */
+.main-wrapper {
+    display: flex;
+    flex-grow: 1;
+    margin-top: 55px; /* Keeps space for fixed header */
+}
+
+
+
+main {
+    background-color: blanchedalmond;
+    flex-grow: 1;
+    padding: 20px;
+    margin-left: 250px;
+    transition: margin-left 0.3s ease-in-out;
+} 
+
+.sidebar.collapsed+main {
+    margin-left: 60px;
+}
+
+.sidebar+main {
+    margin-left: 200px;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 55px; /* Start below the header */
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 55px); /* Full height minus header */
+    background-color: rgb(248, 220, 95);
+    backdrop-filter: blur(10px);
+    border-right: 2px solid rgba(0, 0, 0, 0.096);
+    padding-top: 10px;
+    transition: width 0.3s ease-in-out;
+    box-shadow: 4px 0px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.sidebar.collapsed {
+    width: 65px;
+}
+
+
+
+/* Sidebar Links */
+.sidebar ul {
+    margin-top: 10px;
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+    margin: 0;
+}
+
+.sidebar ul li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Pushes icon to left and text to right */
+    padding: 10px;
+    width: 100%;
+    transition: transform 0.2s ease-in-out;
+    list-style: none;
+    transition: 0.3s;
+}
+
+.sidebar ul li:hover {
+    transform: scale(1.05);
+    background-color:rgb(139, 139, 139);
+    border-radius: 10px;
+}
+
+.sidebar ul li a {
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    width: 100%;
+    padding: 10px;
+    color: black;
+    /* Adjust text color */
+}
+
+.sidebar ul li i {
+    text-align: left;
+    font-size: 24px;
+    /* Adjust icon size */
+}
+
+.sidebar ul li .icon {
+    font-size: 24px;
+    margin-right: 10px;
+    color: white;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+}
+
+.sidebar ul li .text {
+    flex-grow: 1;
+    text-align: right;
+    padding: 10px;
+    font-size: 20px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out, width 0.3s ease-in-out;
+    text-decoration: none;
+    /* Removed underline */
+}
+
+
+.sidebar.collapsed ul li .text {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+
+
+/* Column Layout */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Ensures columns wrap on smaller screens */
+    gap: 20px;
+    width: 95%;
+    max-width: 1200px;
+    align-items: flex-start;
+    margin: auto;
+    justify-content: space-between;
+}
+
+/* Column Styling */
+.column {
+    flex: 1;
+    background: rgb(59, 196, 201);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    min-height: 500px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 300px;
+    /* Prevents columns from becoming too small */
+    max-width: 48%;
+    /* Ensures two columns fit side by side */
+}
+
+.column:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design: Single column layout on small screens */
+@media (max-width: 768px) {
+    .column {
+        max-width: 100%;
+        /* Full width on smaller screens */
+    }
+}
+
+/* Column Header */
+.column h2 {
+    font-size: 10px;
+    color: black;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgb(252, 252, 127);
+    margin-bottom: 25px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* File Input - Custom Button */
+
+#fileInput {
+    width: 100%;
+    padding: 3px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    background: rgba(255, 255, 255, 0.877);
+    transition: all 0.3s ease-in-out;
+    font-weight: 500;
+    position: relative;
+    justify-content: center;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.274);
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#fileInput:hover {
+    transform: scale(1.00);
+    border-color: #1abc9c;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+#fileInput input {
+    display: none;
+}
+
+
+/* input Text */
+#textInput {
+    width: 100%;
+    padding: 100px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.205);
+    background: rgba(255, 255, 255, 0.877);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease-in-out;
+    font-weight: 500;
+
+}
+
+#textInput:focus {
+    border-color: #1abc9c;
+    outline: none;
+    box-shadow: 0 0 10px rgba(26, 188, 156, 0.6);
+}
+
+/* Language Select */
+#languageSelect {
+    padding: 5px 60px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    background: rgba(255, 255, 255, 0.877);
+    transition: all 0.3s ease-in-out;
+    font-weight: 500;
+}
+
+#languageSelect:hover {
+    transform: scale(1.01);
+    border-color: #1abc9c;
+}
+
+
+/* Translate Button */
+#translateBtn {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    padding: 6px 30px;
+    position: sticky;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#translateBtn:hover {
+    background: linear-gradient(135deg, #ff5722, #d84315);
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* 3D Translation Boxes */
+.translation-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.translation-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Output Text */
+#outputText {
+    width: 100%;
+    padding: 100px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.205);
+    background: rgba(255, 255, 255, 0.877);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease-in-out;
+    font-weight: 500;
+}
+
+#outputText:focus {
+    border-color: #1abc9c;
+    outline: none;
+    box-shadow: 0 0 10px rgba(26, 188, 156, 0.6);
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    background-color: rgb(4, 15, 97);
+    color: black;
+    text-align: center;
+    padding: 15px;
+    position: relative;
+    margin-top: auto;
+    height: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0px -6px 15px rgba(0, 0, 0, 0.3);
+    /* 3D Shadow Effect */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-top: 3px solid rgba(255, 255, 255, 0.2);
+    justify-content: space-between;
+    align-items: center;
+    /* Adds a top border for depth */
+}
+
+
+.footer .social-icons a {
+    margin: 0 10px;
+    color: white;
+    font-size: 24px;
+    /* Adjust icon size */
+    transition: 0.3s ease-in-out;
+}
+
+.footer .social-icons a:hover {
+    color: #ff4081;
+    /* Instagram color */
+}

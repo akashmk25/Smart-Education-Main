@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Education - Translation Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Column Layout */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            /* Ensures columns wrap on smaller screens */
+            gap: 20px;
+            width: 95%;
+            max-width: 1200px;
+            align-items: flex-start;
+            margin: auto;
+            justify-content: space-between;
+        }
+
+        /* Column Styling */
+        .column {
+            flex: 1;
+            background: rgb(59, 196, 201);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            min-height: 500px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            min-width: 300px;
+            /* Prevents columns from becoming too small */
+            max-width: 48%;
+            /* Ensures two columns fit side by side */
+        }
+
+        .column:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design: Single column layout on small screens */
+        @media (max-width: 768px) {
+            .column {
+                max-width: 100%;
+                /* Full width on smaller screens */
+            }
+        }
+
+        /* Column Header */
+        .column h2 {
+            font-size: 10px;
+            color: black;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgb(252, 252, 127);
+            margin-bottom: 25px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* input Text */
+        #textInput {
+            width: 100%;
+            height: 365px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 0, 0, 0.205);
+            background: rgba(255, 255, 255, 0.877);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease-in-out;
+            font-weight: 500;
+
+        }
+
+        #textInput:focus {
+            border-color: #1abc9c;
+            outline: none;
+            box-shadow: 0 0 10px rgba(26, 188, 156, 0.6);
+        }
+
+        /* Language Select */
+        #languageSelect {
+            padding: 5px 60px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background: rgba(255, 255, 255, 0.877);
+            transition: all 0.3s ease-in-out;
+            font-weight: 500;
+        }
+
+        /* Language Select */
+        .to-language {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background: rgba(255, 255, 255, 0.877);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease-in-out;
+            font-weight: 500;
+            width: 100%;
+            max-width: 200px;
+            /* Optional: Max width for consistency */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            appearance: none;
+            /* Remove default dropdown styling */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            position: relative;
+            /* For positioning the custom arrow */
+        }
+
+        /* Dropdown Arrow */
+        .to-language::after {
+            content: '▼';
+            font-size: 18px;
+            color: #333;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* Hover and Focus Effects */
+        .to-language:hover {
+            transform: scale(1.05);
+            border-color: #1abc9c;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .to-language:focus {
+            border-color: #1abc9c;
+            outline: none;
+            box-shadow: 0 0 8px rgba(26, 188, 156, 0.6);
+        }
+
+        /* Option Styling */
+        .to-language option {
+            padding: 10px;
+            font-size: 16px;
+            background: #fff;
+            border: none;
+        }
+
+        .to-language option:hover {
+            background: #f5f5f5;
+        }
+
+
+
+        /* Translate Button */
+        #translateBtn {
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+            padding: 6px 30px;
+            position: sticky;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #translateBtn:hover {
+            background: linear-gradient(135deg, #ff5722, #d84315);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 3D Translation Boxes */
+        .translation-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .translation-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Output Text */
+        #outputText {
+            width: 100%;
+            height: 190px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 0, 0, 0.205);
+            background: rgba(255, 255, 255, 0.877);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease-in-out;
+            font-weight: 500;
+        }
+
+        #outputText:focus {
+            border-color: #1abc9c;
+            outline: none;
+            box-shadow: 0 0 10px rgba(26, 188, 156, 0.6);
+        }
+
+        /* Button Container for Left and Right alignment */
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            /* Distribute buttons on the left and right */
+            margin-top: 10px;
+            /* Adds space between buttons and text */
+        }
+
+        /* Button Styling for Copy Button */
+        #copyBtn {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 5px 60px;
+            font-size: 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Button Styling for History Button */
+        #HistoryBtn {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 10px 40px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hover Effect for Buttons */
+        #copyBtn:hover,
+        #HistoryBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #2575fc, #6a11cb);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <button id="menuToggle" aria-label="Toggle Sidebar">☰</button>
+        <h1>SMART EDUCATION</h1>
+        <a href="login.html" class="login-btn"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="1-Home.html"><i class="fa-solid fa-house"></i><span class="text">Home</span></a></li>
+                <li><a href="3-Text.html"><i class="fa-solid fa-pen"></i><span class="text">Enter Text</span></a>
+                </li>
+                <li><a href="5-File.html"><i class="fa-solid fa-file"></i><span class="text">Upload File</span></a>
+                </li>
+                <li><a href="7-History.html"><i class="fa-solid fa-language"></i><span class="text">History</span>
+                    </a></li>
+                <li><a href="9-About.html"><i class="fa-solid fa-info-circle"></i><span class="text">About Us</span></a>
+                </li>
+            </ul>
+        </nav>
+
+
+
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <div class="container">
+                <div class="column input-column">
+                    <label for="textInput">
+                        <h2>Enter Text:</h2>
+                    </label>
+                    <textarea id="textInput" placeholder="Type or paste text here..."></textarea>
+                </div>
+
+                <!-- Output Section -->
+                <div class="column output-column">
+                    <h2>Select Languages</h2>
+                    <div class="translate-container">
+                        <select class="to-language">
+                            <option value="hi-IN">Hindi</option>
+                            <option value="kn-IN">Kannada</option>
+                            <option value="ta-IN">Tamil</option>
+                            <option value="te-IN">Telugu</option>
+                            <option value="mr-IN">Marathi</option>
+                            <option value="gu-IN">Gujarati</option>
+                            <option value="pa-IN">Punjabi</option>
+                            <option value="ml-IN">Malayalam</option>
+                            <option value="bn-IN">Bengali</option>
+                            <option value="ur-IN">Urdu</option> <!-- Added Urdu -->
+                        </select>
+
+                        <button id="translateBtn" class="translation-box">
+                            🚀 TRANSLATE
+                        </button>
+                    </div>
+                    <br>
+                    <h2>🔹 Translation Output</h2>
+                    <textarea id="outputText" placeholder="Your translation will appear here..." readonly></textarea>
+
+                    <!-- Button Container -->
+                    <div class="button-container">
+                        <button id="copyBtn" class="copy-icon"><i class="fa fa-copy"></i> Copy</button>
+                        <button id="HistoryBtn" onclick="window.location.href='7-History.html'"><i
+                                class="fa-solid fa-history"></i> History</button>
+                    </div>
+                </div>
+
+            </div>
+    </div>
+    </main>
+    </div>
+
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+    <script src="4-Text.js"></script>
+</body>
+
+</html>

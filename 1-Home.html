@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Education - Translation Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Main Wrapper */
+        .main-wrapper {
+            display: flex;
+            flex-grow: 1;
+            margin-top: 55px;
+            /* Keeps space for fixed header */
+        }
+
+        main {
+            background: linear-gradient(135deg, #ff1d1d, #eeff00);
+            flex-grow: 1;
+            padding: 20px;
+            margin-left: 250px;
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        .image-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            height: 100%;
+            margin: auto;
+            padding: 20px;
+            position: relative;
+        }
+
+
+
+        img {
+            max-width: 70vh;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+
+        /* Translate Button */
+        .translation-box {
+            background: linear-gradient(135deg, #0004ff, #ff00b3);
+            color: white;
+            padding: 10px 100px;
+            font-size: 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            min-width: 100px;
+        }
+
+        .translation-box:hover {
+            background: linear-gradient(135deg, #6946e9, #ff00b3);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Positioning Buttons */
+        .left-btn {
+            left: 10px;
+        }
+
+        .right-btn {
+            right: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <button id="menuToggle" aria-label="Toggle Sidebar">☰</button>
+        <h1>SMART EDUCATION</h1>
+        <a href="login.html" class="login-btn"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="1-Home.html"><i class="fa-solid fa-house"></i><span class="text">Home</span></a></li>
+                <li><a href="3-Text.html"><i class="fa-solid fa-pen"></i><span class="text">Enter Text</span></a>
+                </li>
+                <li><a href="5-File.html"><i class="fa-solid fa-file"></i><span class="text">Upload File</span></a>
+                </li>
+                <li><a href="7-History.html"><i class="fa-solid fa-language"></i><span class="text">History </span>
+                    </a></li>
+                <li><a href="9-About.html"><i class="fa-solid fa-info-circle"></i><span class="text">About Us</span></a>
+                </li>
+            </ul>
+        </nav>
+
+
+
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <div class="image-container">
+                <button class="translation-box left-btn" onclick="window.location.href='3-Text.html'">
+                    Text To Text
+                </button>
+
+                <!-- Image -->
+                <img src="2-Logo.png" alt="Image">
+
+                <!-- Right Button -->
+                <button class="translation-box right-btn" onclick="window.location.href='5-File.html' ">
+                    File To Text
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

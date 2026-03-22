@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Education - Translation Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background-color: rgb(4, 15, 97);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            height: 55px;
+            z-index: 1000;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.096);
+        }
+
+        /* History List */
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        /* History Content (flex layout for columns) */
+        .history-content {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            width: 100%;
+        }
+
+        /* History Box (individual columns) */
+        .history-box {
+            width: 100%;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 5px;
+            margin: 0 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+            white-space: normal;
+            min-height: 50px;
+        }
+
+        /* Background colors for the two boxes */
+        .english-box {
+            background-color: #e8f4f8;
+        }
+
+        .translated-box {
+            background-color: #f0e8f8;
+        }
+
+        /* Buttons container (aligned to the right) */
+        .history-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-left: 10px;
+            gap: 5px;
+        }
+
+        /* Button Styles */
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s;
+        }
+
+        /* Button hover effect */
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Icon margin inside button */
+        button i {
+            margin-right: 5px;
+        }
+
+        /* Delete button specific styles */
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Make the design responsive for smaller screens */
+        @media (max-width: 768px) {
+            .history-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .history-box {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .history-buttons {
+                align-items: flex-start;
+                margin-left: 0;
+            }
+        }
+
+        /* Center the Back Button and History Content */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            /* Align content to the top */
+            align-items: center;
+            height: auto;
+            /* Allow height to adjust naturally */
+            padding-top: 30px;
+            /* Add some space at the top */
+        }
+
+        .back-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s;
+            margin-bottom: 10px;
+            /* Reduce the gap between the button and history list */
+        }
+
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+
+        #historyList {
+            width: 100%;
+            padding: 0;
+            margin-top: 10px;
+            /* Optional: Add some space between back button and history list */
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <button id="menuToggle" aria-label="Toggle Sidebar">☰</button>
+        <h1>TRANSLATION HISTORY</h1>
+        <a href="login.html" class="login-btn"><i class="fa-solid fa-user"></i></a>
+    </header>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="1-Home.html"><i class="fa-solid fa-house"></i><span class="text">Home</span></a></li>
+                <li><a href="3-Text.html"><i class="fa-solid fa-pen"></i><span class="text">Enter Text</span></a></li>
+                <li><a href="5-File.html"><i class="fa-solid fa-file"></i><span class="text">Upload File</span></a></li>
+                <li><a href="7-History.html"><i class="fa-solid fa-language"></i><span
+                            class="text">History</span></a></li>
+                <li><a href="9-About.html"><i class="fa-solid fa-info-circle"></i><span class="text">About Us</span></a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <div class="container">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <ul id="historyList"></ul> <!-- Display list of previous translations -->
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+
+    <script src="script.js"></script>
+    <script src="8-History.js"></script>
+</body>
+
+</html>
